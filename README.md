@@ -4,6 +4,10 @@ A scaled-down reproduction of CDC's **HaMLET** chest X-ray model for tuberculosi
 
 **Headline:** a model trained on one hospital reached AUC 0.88 internally but 0.72 on an external site. At the external site, sensitivity at the validation-chosen threshold fell from 0.90 to 0.48, and Grad-CAM shows the model reading burned-in text ("PA ERECT") instead of the lungs.
 
+## Original paper
+
+Lee SH, et al. [Development and validation of a deep learning model for detecting signs of tuberculosis on chest radiographs among US-bound immigrants and refugees](https://pmc.ncbi.nlm.nih.gov/articles/PMC11441656/). *PLOS Digital Health.* 2024;3(9):e0000612. Code: [cdcai/hamlet](https://github.com/cdcai/hamlet).
+
 ## What was reproduced
 
 | | HaMLET paper | This reproduction |

@@ -72,3 +72,7 @@ Seeds are fixed (2022); reruns reproduce the same training curve on CPU.
 Jaeger S, Candemir S, Antani S, Wáng YX, Lu PX, Thoma G. Two public chest X-ray datasets for computer-aided screening of pulmonary diseases. *Quant Imaging Med Surg.* 2014;4(6):475–477. Data released by the U.S. National Library of Medicine. Images are not redistributed in this repo, apart from the four shown in the Grad-CAM figure.
 
 This is a research exercise, not a clinical tool.
+
+## License
+
+Code in this repository is licensed under the [Apache License 2.0](LICENSE), matching the original HaMLET code. Copyright 2026 sechan9999. The NLM datasets keep their own terms.

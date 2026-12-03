@@ -6,7 +6,16 @@ A scaled-down reproduction of CDC's **HaMLET** chest X-ray model for tuberculosi
 
 ## Original paper
 
-Lee SH, et al. [Development and validation of a deep learning model for detecting signs of tuberculosis on chest radiographs among US-bound immigrants and refugees](https://pmc.ncbi.nlm.nih.gov/articles/PMC11441656/). *PLOS Digital Health.* 2024;3(9):e0000612. Code: [cdcai/hamlet](https://github.com/cdcai/hamlet).
+Lee SH, Fox S, Smith R, Skrobarcek KA, Keyserling H, Phares CR, Lee D, Posey DL. [Development and validation of a deep learning model for detecting signs of tuberculosis on chest radiographs among US-bound immigrants and refugees](https://pmc.ncbi.nlm.nih.gov/articles/PMC11441656/). *PLOS Digital Health.* 2024;3(9):e0000612. Code: [cdcai/hamlet](https://github.com/cdcai/hamlet).
+
+**Summary of the paper**
+
+- **Problem.** About 550,000 immigrants and refugees apply to enter the US each year. Applicants aged 15+ get a chest X-ray during an overseas medical exam overseen by CDC's Division of Global Migration Health, which receives about half a million X-rays a year. CDC checks that overseas panel physicians read them to program standards, but only through ad hoc reviews; it had no way to do this quality control at scale.
+- **Approach.** The authors trained EfficientNetV2-M models on 168,012 overseas-exam X-rays (2011–2021, ages 15+), with radiologist reads as labels. Three tasks: abnormal vs normal, TB-suggestive abnormality, and specific findings. They also tested whether the models could estimate how many abnormal images are in a batch.
+- **Results.** The TB-suggestive model reached AUC 0.97 internally, with a batch-level count error of −2% (95% CI −8% to 6%). On four public external datasets, AUCs were 0.89–0.92 for any abnormality and 0.94–0.99 for TB-suggestive abnormality. The findings model was not judged clinically useful because rare findings gave low positive predictive values.
+- **Intended use.** Batch-level quality control, not individual diagnosis: compare predicted and reported abnormal counts per batch, and trigger manual review when the gap exceeds a set threshold.
+- **Limitations (stated by the authors).** Radiological rather than microbiological reference standard; a test set not representative of the screened population; no subgroup analysis. They call for a follow-up study with manual review before use.
+- **What this repo adds.** The paper does not examine threshold transfer across sites or burned-in-text shortcuts. In this reproduction, those two issues drove most of the external performance drop.
 
 ## What was reproduced
 
